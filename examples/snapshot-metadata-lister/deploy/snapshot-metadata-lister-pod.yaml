@@ -6,13 +6,17 @@ spec:
   serviceAccountName: csi-client-sa
   initContainers:
   - name: install-client
-    image: golang:1.23.4
+    image: golang:1.24
     command:
     - /bin/sh
     - -c
     - |
-      go install github.com/kubernetes-csi/external-snapshot-metadata/examples/snapshot-metadata-lister@latest
-      cp $(go env GOPATH)/bin/snapshot-metadata-lister /output
+      set -e
+      apt-get update && apt-get install -y git
+      cd /tmp
+      git clone --depth 1 https://github.com/kubernetes-csi/external-snapshot-metadata.git
+      cd external-snapshot-metadata/examples/snapshot-metadata-lister
+      go build -o /output/snapshot-metadata-lister .
     volumeMounts:
     - name: shared-volume
       mountPath: /output

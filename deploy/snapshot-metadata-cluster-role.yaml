@@ -37,6 +37,7 @@ rules:
   resources:
   - volumesnapshots
   - volumesnapshotcontents
+  - volumesnapshotclasses
   verbs:
   - get
   - list
